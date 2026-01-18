@@ -1,0 +1,1583 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, interactive-widget=resizes-content">
+    <meta name="theme-color" content="#0ea5e9">
+
+    <!-- SEO Meta Tags -->
+    <title>Trading Manager Pro - Jurnal Trading & Risk Calculator Gratis</title>
+    <meta name="description"
+        content="Trading Manager Pro adalah aplikasi gratis untuk mencatat jurnal trading forex dan crypto, menghitung risk management, dan menganalisis performa trading Anda. Fitur lengkap: kalkulator lot size, win rate tracker, strategi trading, dan analitik P&L.">
+    <meta name="keywords"
+        content="jurnal trading, trading journal, forex journal, crypto trading journal, risk calculator, lot size calculator, trading manager, trading diary, trading log, win rate calculator, trading analytics, forex calculator, crypto calculator, manajemen risiko trading, aplikasi trading gratis, trading performance tracker">
+    <meta name="author" content="Trading Manager Pro">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://gen-star.kesug.com/trader/">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://gen-star.kesug.com/trader/">
+    <meta property="og:title" content="Trading Manager Pro - Jurnal Trading & Risk Calculator Gratis">
+    <meta property="og:description"
+        content="Aplikasi gratis untuk mencatat jurnal trading forex dan crypto, menghitung risk management, dan menganalisis performa trading Anda.">
+    <meta property="og:image" content="https://gen-star.kesug.com/trader/og-image.jpg">
+    <meta property="og:locale" content="id_ID">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://gen-star.kesug.com/trader/">
+    <meta name="twitter:title" content="Trading Manager Pro - Jurnal Trading & Risk Calculator">
+    <meta name="twitter:description"
+        content="Aplikasi gratis untuk mencatat jurnal trading forex dan crypto dengan fitur lengkap.">
+    <meta name="twitter:image" content="https://gen-star.kesug.com/trader/og-image.jpg">
+
+    <!-- Structured Data / Schema.org -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Trading manager",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web Browser",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Aplikasi gratis untuk mencatat jurnal trading forex dan crypto, menghitung risk management, dan menganalisis performa trading.",
+      "featureList": [
+        "Jurnal Trading Forex & Crypto",
+        "Kalkulator Risk Management",
+        "Analitik Performa Trading",
+        "Win Rate Tracker",
+        "Strategi Trading Management",
+        "Export/Import Data"
+      ],
+      "screenshot": "https://gen-star.kesug.com/trader/screenshot.jpg"
+    }
+    </script>
+
+    <link rel="manifest" href="manifest.json">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Tooltip Libraries -->
+    <script src="https://unpkg.com/@popperjs/core@2"></script>
+    <script src="https://unpkg.com/tippy.js@6"></script>
+    <link rel="stylesheet" href="style.css?v=20251209">
+</head>
+
+<body>
+    <!-- Header -->
+    <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+    <!-- Sidebar -->
+    <aside class="app-sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-brand">
+                <i data-lucide="trending-up"></i> TradingPRO
+            </div>
+        </div>
+
+        <div class="sidebar-content">
+            <!-- Navigation -->
+            <div class="sidebar-section">
+                <div class="sidebar-section-title">Menu</div>
+                <button class="nav-link active" data-tab="dashboard" onclick="switchTab('dashboard')">
+                    <i data-lucide="layout-dashboard"></i> Dashboard
+                </button>
+                <button class="nav-link" data-tab="aicoach" onclick="switchTab('aicoach')">
+                    <i data-lucide="bot"></i> AI Coach
+                </button>
+                <button class="nav-link" data-tab="backtest" onclick="switchTab('backtest')">
+                    <i data-lucide="history"></i> Backtest
+                </button>
+                <button class="nav-link" data-tab="calculator" onclick="switchTab('calculator')">
+                    <i data-lucide="calculator"></i> Kalkulator
+                </button>
+                <button class="nav-link" data-tab="strategies" onclick="switchTab('strategies')">
+                    <i data-lucide="book-open"></i> Strategi
+                </button>
+                <button class="nav-link" data-tab="journal" onclick="switchTab('journal')">
+                    <i data-lucide="book-text"></i> Jurnal
+                </button>
+                <button class="nav-link" data-tab="analytics" onclick="switchTab('analytics')">
+                    <i data-lucide="bar-chart-3"></i> Analitik
+                </button>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="sidebar-section">
+                <div class="sidebar-section-title">Quick Actions</div>
+                <button class="sidebar-action-btn" onclick="toggleSidebar(); openAddTradeModal()">
+                    <i data-lucide="plus-circle" style="color: var(--success);"></i> Add Trade
+                </button>
+                <button id="installAppBtn" class="sidebar-action-btn" onclick="installPWA()" style="display: none;">
+                    <i data-lucide="download-cloud" style="color: var(--accent-primary);"></i> Download App
+                </button>
+                <button class="sidebar-action-btn" onclick="toggleSidebar(); openPremiumModal()"
+                    style="border-color: #f59e0b; color: #f59e0b; background: rgba(245, 158, 11, 0.1);">
+                    <i data-lucide="crown"></i> Premium Modules
+                </button>
+                <button class="sidebar-action-btn" onclick="document.getElementById('importInput').click()">
+                    <i data-lucide="upload" style="color: var(--warning);"></i> Import Data
+                </button>
+                <input type="file" id="importInput" style="display: none" accept=".json"
+                    onchange="importFromJSON(event)">
+                <button class="sidebar-action-btn" onclick="exportBackup()">
+                    <i data-lucide="download" style="color: var(--text-secondary);"></i> Export Data
+                </button>
+                <button class="sidebar-action-btn" onclick="confirmResetData()">
+                    <i data-lucide="trash-2" style="color: var(--danger);"></i> Reset Data
+                </button>
+            </div>
+        </div>
+
+        <div class="sidebar-footer">
+            <button class="nav-link" onclick="toggleTheme()" id="themeToggleBtn">
+                <i data-lucide="moon"></i> Theme
+            </button>
+            <button class="nav-link" onclick="toggleSidebar(); openSettingsModal()">
+                <i data-lucide="settings"></i> Settings
+            </button>
+            <a href="https://sociabuzz.com/figmaboy/support" target="_blank" class="nav-link"
+                style="color: var(--danger);">
+                <i data-lucide="heart"></i> Support Dev
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content Wrapper -->
+    <div class="main-wrapper">
+        <!-- Mobile Header -->
+        <header class="mobile-header">
+            <button class="btn-icon" onclick="toggleSidebar()">
+                <i data-lucide="menu"></i>
+            </button>
+            <div class="app-title">
+                <i data-lucide="trending-up"></i> TradingPRO
+            </div>
+            <div style="width: 40px;"></div> <!-- Spacer -->
+        </header>
+
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Tab 0: Dashboard -->
+            <div id="dashboard" class="tab-pane active">
+                <!-- Summary Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card stat-card-gradient">
+                        <div class="stat-icon"><i data-lucide="activity"></i></div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="dash-totalTrades">0</div>
+                            <div class="stat-label">Total Trades</div>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-card-gradient">
+                        <div class="stat-icon"><i data-lucide="target"></i></div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="dash-winRate">0%</div>
+                            <div class="stat-label">Win Rate <i data-lucide="help-circle" class="help-icon"
+                                    data-tippy-content="Percentage of trades that were profitable. Aim for >40% with good RR."></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-card-gradient">
+                        <div class="stat-icon"><i data-lucide="dollar-sign"></i></div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="dash-netPnL">$0</div>
+                            <div class="stat-label">Net P&L <i data-lucide="help-circle" class="help-icon"
+                                    data-tippy-content="Total profit or loss from closed trades (does not include open positions)."></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-card-gradient">
+                        <div class="stat-icon"><i data-lucide="trophy"></i></div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="dash-bestStrategy">-</div>
+                            <div class="stat-label">Best Strategy <i data-lucide="help-circle" class="help-icon"
+                                    data-tippy-content="Strategy with the highest combined score of Win Rate and Profitability."></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- NEW: Best Trading Day -->
+                    <div class="stat-card stat-card-gradient" style="border-left: 3px solid var(--success);">
+                        <div class="stat-icon" style="color: var(--success);"><i data-lucide="award"></i></div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="dash-bestDay" style="color: var(--success);">$0.00</div>
+                            <div class="stat-label">Best Day <i data-lucide="help-circle" class="help-icon"
+                                    data-tippy-content="Highest single-day profit. Your best trading performance."></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- NEW: Worst Trading Day -->
+                    <div class="stat-card stat-card-gradient" style="border-left: 3px solid var(--danger);">
+                        <div class="stat-icon" style="color: var(--danger);"><i data-lucide="alert-triangle"></i></div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="dash-worstDay" style="color: var(--danger);">$0.00</div>
+                            <div class="stat-label">Worst Day <i data-lucide="help-circle" class="help-icon"
+                                    data-tippy-content="Largest single-day loss. Remember your risk limits."></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Daily Stats Row (Drawdown & PnL) -->
+                <div class="stats-grid">
+                    <div class="stat-card" id="dailyDrawdownCard">
+                        <div class="stat-icon" style="background: rgba(239, 68, 68, 0.1); color: var(--danger);"><i
+                                data-lucide="trending-down"></i></div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="dailyDrawdownValue" style="color: var(--danger);">$0.00</div>
+                            <div class="stat-label">Daily Drawdown <i data-lucide="help-circle" class="help-icon"
+                                    data-tippy-content="Penurunan terbesar modal Anda hari ini dari titik tertingginya (Realized)."></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- NEW: Current Streak Tracker -->
+                    <div class="stat-card" id="streakCard">
+                        <div class="stat-icon" id="streakIcon"
+                            style="background: rgba(59, 130, 246, 0.1); color: var(--accent-primary);"><i
+                                data-lucide="zap"></i></div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="currentStreakValue"
+                                style="color: var(--accent-primary); font-size: 2rem;">0</div>
+                            <div class="stat-label" id="currentStreakLabel">Current Streak <i data-lucide="help-circle"
+                                    class="help-icon"
+                                    data-tippy-content="Your current consecutive wins or losses. High winning streaks = momentum! High losing streaks = time to pause."></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Daily P&L Meter -->
+                <div class="card" id="dailyPnLMeter" style="display: none;">
+                    <h2 class="card-title"><i data-lucide="activity"></i> Today's Performance</h2>
+                    <div
+                        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-bottom: 1rem;">
+                        <div>
+                            <div style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.25rem;">Today's
+                                Realized P&L
+                            </div>
+                            <div id="dailyPnLValue" style="font-size: 1.5rem; font-weight: 700;"></div>
+                        </div>
+                        <div>
+                            <div style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.25rem;">Daily
+                                Loss
+                                Limit</div>
+                            <div id="dailyLimitValue"
+                                style="font-size: 1.5rem; font-weight: 700; color: var(--text-secondary);"></div>
+                        </div>
+                        <div>
+                            <div style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.25rem;">Trades
+                                Today
+                            </div>
+                            <div id="dailyTradeCount"
+                                style="font-size: 1.5rem; font-weight: 700; color: var(--text-secondary);"></div>
+                        </div>
+                    </div>
+                    <div
+                        style="background: var(--bg-tertiary); border-radius: 0.5rem; height: 1.5rem; overflow: hidden; position: relative;">
+                        <div id="dailyPnLBar"
+                            style="height: 100%; transition: all 0.3s; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 600; color: white;">
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Risk Exposure Monitor -->
+                <div class="card" id="riskMonitorCard">
+                    <h2 class="card-title" style="display: flex; justify-content: space-between; align-items: center;">
+                        <span><i data-lucide="shield-alert"></i> Risk Monitor <i data-lucide="help-circle"
+                                class="help-icon"
+                                data-tippy-content="Real-time tracking of total risk across all open positions. Keep exposure below your Daily Limit."></i></span>
+                        <span id="riskStatusBadge"
+                            style="font-size: 0.75rem; padding: 0.25rem 0.5rem; border-radius: 999px; background: var(--bg-tertiary);">Safe</span>
+                    </h2>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+                        <div>
+                            <div style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.25rem;">Total
+                                Open
+                                Risk <i data-lucide="info" class="help-icon-sm"
+                                    data-tippy-content="Sum of risk amounts (Entry - SL) for all PENDING trades."></i>
+                            </div>
+                            <div id="totalOpenRisk"
+                                style="font-size: 1.5rem; font-weight: 700; color: var(--text-primary);">$0.00</div>
+                        </div>
+                        <div>
+                            <div style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.25rem;">Open
+                                Positions</div>
+                            <div id="openPositionsCount"
+                                style="font-size: 1.5rem; font-weight: 700; color: var(--text-primary);">0</div>
+                        </div>
+                    </div>
+
+                    <div
+                        style="margin-bottom: 0.5rem; display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--text-muted);">
+                        <span>Exposure vs Daily Limit</span>
+                        <span id="exposurePercentage">0%</span>
+                    </div>
+                    <div
+                        style="background: var(--bg-tertiary); border-radius: 0.5rem; height: 0.75rem; overflow: hidden; margin-bottom: 1rem;">
+                        <div id="exposureProgressBar"
+                            style="width: 0%; height: 100%; background: var(--accent-primary); transition: width 0.3s;">
+                        </div>
+                    </div>
+
+                    <div id="correlationAlerts" style="display: flex; flex-wrap: wrap; gap: 0.5rem;"></div>
+                </div>
+
+                <!-- Discipline Score Card -->
+                <div class="card" id="disciplineCard">
+                    <div class="card-header">
+                        <h2 class="card-title"><i data-lucide="award"></i> Discipline Score <i data-lucide="help-circle"
+                                class="help-icon"
+                                data-tippy-content="Your daily score based on rules adherence. -50 for hitting daily limit, -5 for skipping checklists. Aim for 100!"></i>
+                        </h2>
+                        <span id="disciplineBadge" class="badge"
+                            style="background: var(--bg-tertiary); color: var(--text-muted);">Calculating...</span>
+                    </div>
+
+                    <div
+                        style="display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; position: relative;">
+                        <!-- Circular Gauge Container -->
+                        <div class="discipline-gauge"
+                            style="width: 120px; height: 120px; border-radius: 50%; background: var(--bg-tertiary); display: flex; align-items: center; justify-content: center; position: relative;">
+                            <svg viewBox="0 0 36 36" style="width: 100%; height: 100%; transform: rotate(-90deg);">
+                                <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                                    fill="none" stroke="var(--bg-primary)" stroke-width="3" />
+                                <path id="disciplineGaugePath"
+                                    d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                                    fill="none" stroke="var(--accent-primary)" stroke-width="3"
+                                    stroke-dasharray="100, 100" />
+                            </svg>
+                            <div style="position: absolute; text-align: center;">
+                                <div id="disciplineScoreValue" style="font-size: 2rem; font-weight: 800;">100</div>
+                                <div style="font-size: 0.7rem; color: var(--text-muted);">POINTS</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="disciplineInfractions" style="margin-bottom: 1rem; font-size: 0.85rem;">
+                        <!-- Infractions will be injected here -->
+                    </div>
+
+                    <div style="border-top: 1px solid var(--border); padding-top: 1rem;">
+                        <h4 style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;">Today's Badges
+                        </h4>
+                        <div id="disciplineBadges" style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                            <!-- Badges will be injected here -->
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <!-- Recent Trades -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title"><i data-lucide="clock"></i> Recent Trades</h2>
+                        <button class="btn btn-sm" onclick="switchTab('journal')">View All</button>
+                    </div>
+                    <div id="recentTradesList"></div>
+                </div>
+
+                <!-- Mini Charts -->
+                <div class="dashboard-charts">
+                    <div class="card">
+                        <h3 class="card-title"><i data-lucide="trending-up"></i> P&L Trend (7 Days)</h3>
+                        <div class="chart-container-mini">
+                            <canvas id="miniPnLChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3 class="card-title"><i data-lucide="pie-chart"></i> Win/Loss Distribution</h3>
+                        <div class="chart-container-mini">
+                            <canvas id="miniDistributionChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab: AI Coach -->
+            <div id="aicoach" class="tab-pane">
+                <!-- Chat Container (Full Height) -->
+                <div class="ai-chat-wrapper">
+                    <!-- Chat Header -->
+                    <div class="ai-chat-header">
+                        <button class="ai-back-btn" onclick="exitAICoach()" title="Back">
+                            <i data-lucide="arrow-left"></i>
+                        </button>
+                        <div class="ai-chat-title">
+                            <i data-lucide="bot"></i>
+                            <h2>AI Trading Coach</h2>
+                        </div>
+                        <div class="ai-chat-actions">
+                            <button class="btn-icon" onclick="openChartAnalysis()" title="Analyze Chart">
+                                <i data-lucide="image"></i>
+                            </button>
+                            <button class="btn-icon" onclick="openAISettings()" title="Settings">
+                                <i data-lucide="settings"></i>
+                            </button>
+                            <button class="btn-icon" onclick="clearChat()" title="Clear Chat">
+                                <i data-lucide="trash-2"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Chat Messages Area -->
+                    <div id="chatMessages" class="ai-chat-messages">
+                        <div class="ai-message-bubble ai-bubble">
+                            <div class="message-avatar">🤖</div>
+                            <div class="message-content">
+                                <strong>AI Coach</strong>
+                                <p>Halo! Saya siap membantu menganalisa trading Anda. Apa yang bisa saya bantu hari ini?
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chat Input Area -->
+                    <div class="ai-chat-input-wrapper">
+                        <!-- Hidden File Input -->
+                        <input type="file" id="chartImageInput" accept="image/*" style="display: none;"
+                            onchange="handleChartUpload(event)">
+
+                        <!-- Strategy Selector -->
+                        <div style="padding: 0 1.5rem 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                            <label
+                                style="font-size: 0.85rem; color: var(--text-muted); white-space: nowrap;">Strategy:</label>
+                            <select id="strategySelector" class="form-input"
+                                style="flex: 1; max-width: 250px; padding: 0.5rem;">
+                                <option value="">Pilih Strategy (opsional)</option>
+                            </select>
+                        </div>
+
+                        <div class="ai-chat-input">
+                            <input type="text" id="chatInput" placeholder="Tanya sesuatu tentang trading..."
+                                onkeypress="handleChatKey(event)">
+                            <button class="btn-send" onclick="sendMessage()">
+                                <i data-lucide="send"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Settings Modal -->
+            <div id="aiSettingsModal" class="modal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3>⚙️ AI Coach Settings</h3>
+                        <button class="modal-close" onclick="closeAISettings()">×</button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label class="form-label">OpenRouter API Key</label>
+                            <input type="password" class="form-input" id="aiApiKeyInput"
+                                placeholder="Paste your API key here...">
+                            <small
+                                style="color: var(--text-muted); font-size: 0.75rem; margin-top: 0.5rem; display: block;">
+                                Belum punya key? <a href="https://openrouter.ai/keys" target="_blank"
+                                    style="color: var(--accent-primary);">Dapatkan gratis di sini</a> (bisa pakai Google
+                                login)
+                            </small>
+                        </div>
+                        <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+                            <button class="btn btn-primary" onclick="saveAIApiKey()">Simpan</button>
+                            <button class="btn btn-danger" onclick="removeAIApiKey()">Hapus Key</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab: Backtest -->
+            <div id="backtest" class="tab-pane">
+                <!-- Session Setup (Sticky HUD) -->
+                <div class="session-hud" id="backtestSetupCard" style="position: sticky; top: 0; z-index: 10;">
+
+                    <!-- HUD Header (Always Visible) -->
+                    <div class="hud-header" onclick="toggleBacktestSettings()" style="padding: 0.5rem 0;">
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <!-- Icon Box -->
+                            <div
+                                style="background: rgba(0, 214, 143, 0.1); width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--accent-primary);">
+                                <i data-lucide="crosshair"></i>
+                            </div>
+
+                            <!-- Session Info -->
+                            <div>
+                                <div
+                                    style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); font-weight: 600;">
+                                    Active Session</div>
+                                <div
+                                    style="font-size: 1.1rem; font-weight: 700; color: var(--text-primary); display: flex; align-items: center; gap: 0.5rem; margin-top: 2px;">
+                                    <span id="hud-asset-display">EURUSD</span>
+                                    <span style="opacity: 0.3;">/</span>
+                                    <span id="hud-strategy-display"
+                                        style="font-weight: 500; color: var(--text-secondary);">Intraday</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Side: Edit / Save Status -->
+                        <div style="display: flex; gap: 1rem; align-items: center;">
+                            <div class="hud-chip" style="display: none; @media(min-width: 768px){display:flex;}">
+                                <span id="hud-risk-display" style="color: var(--warning);">Risk 1%</span>
+                            </div>
+                            <div
+                                style="background: rgba(255,255,255,0.05); padding: 0.5rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: all 0.2s;">
+                                <i data-lucide="check-circle" style="width: 18px; color: var(--text-muted);"
+                                    id="bt-settings-status-icon"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Config Panel (Hidden by Default) -->
+                    <div id="backtestSettingsPanel"
+                        style="display: none; margin-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.5rem; animation: slideDown 0.3s ease;">
+
+                        <!-- Presets Loader -->
+                        <div class="form-group" style="margin-bottom: 1.5rem;">
+                            <label class="form-label" style="font-size: 0.8rem; color: var(--accent-primary);">📂 Load
+                                Saved Session</label>
+                            <select class="form-select" id="bt-preset-load" onchange="loadBacktestPreset(this.value)">
+                                <option value="">-- Start Fresh / Select Preset --</option>
+                            </select>
+                        </div>
+
+                        <div class="form-grid"
+                            style="grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1rem; margin-bottom: 1.5rem;">
+
+                            <!-- Inputs -->
+                            <div class="form-group">
+                                <label class="form-label" style="font-size: 0.8rem;">Start Balance</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">$</span>
+                                    <input type="number" class="form-input" id="bt-balance" value="1000">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" style="font-size: 0.8rem;">Risk Per Trade %</label>
+                                <input type="number" class="form-input" id="bt-risk" step="0.1" value="1">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" style="font-size: 0.8rem;">Reward Ratio (R:R)</label>
+                                <input type="number" class="form-input" id="bt-rr" step="0.1" value="2">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" style="font-size: 0.8rem;">Asset Pair</label>
+                                <input type="text" class="form-input" id="bt-asset" placeholder="EURUSD">
+                            </div>
+
+                            <div class="form-group" style="grid-column: span 2;">
+                                <label class="form-label" style="font-size: 0.8rem;">Strategy</label>
+                                <select class="form-select" id="bt-strategy">
+                                    <option value="">-- Select Strategy --</option>
+                                </select>
+                            </div>
+                            <div class="form-group" style="grid-column: span 2;">
+                                <label class="form-label" style="font-size: 0.8rem;">Trading Style</label>
+                                <select class="form-select" id="bt-style">
+                                    <option value="Scalping">Scalping</option>
+                                    <option value="Intraday" selected>Intraday</option>
+                                    <option value="Swing">Swing</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Save Button with Name Input -->
+                        <div
+                            style="display: flex; gap: 1rem; align-items: flex-end; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 1rem;">
+                            <div class="form-group" style="flex: 1;">
+                                <label class="form-label" style="font-size: 0.8rem;">Save As Preset Name
+                                    (Optional)</label>
+                                <input type="text" class="form-input" id="bt-preset-name"
+                                    placeholder="e.g. My compounding Plan">
+                            </div>
+                            <button class="btn btn-primary" onclick="saveBacktestSettings()" style="min-width: 140px;">
+                                <i data-lucide="save"></i> Save & Use
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filter Bar -->
+                <div class="backtest-filter-bar">
+                    <select id="bt-filter-method" class="backtest-filter-select">
+                        <option value="all">All Strategies</option>
+                    </select>
+                    <select id="bt-filter-asset" class="backtest-filter-select">
+                        <option value="all">All Pairs</option>
+                    </select>
+                    <select id="bt-filter-style" class="backtest-filter-select">
+                        <option value="all">All Styles</option>
+                        <option value="Intraday">Intraday</option>
+                        <option value="Swing">Swing</option>
+                        <option value="Scalping">Scalping</option>
+                    </select>
+                    <select id="bt-filter-result" class="backtest-filter-select">
+                        <option value="all">All Results</option>
+                        <option value="WIN">Win</option>
+                        <option value="LOSS">Loss</option>
+                        <option value="BREAKEVEN">Breakeven</option>
+                    </select>
+                </div>
+
+                <!-- Session Stats & Chart -->
+                <div class="stats-grid"
+                    style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
+                    <!-- Card 1: Equity & Growth -->
+                    <div class="stat-card stat-card-gradient">
+                        <div class="stat-icon"><i data-lucide="trending-up"></i></div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="bt-current-balance">$1,000.00</div>
+                            <div class="stat-label">Equity <span id="bt-session-growth"
+                                    style="font-size: 0.8rem; color: var(--success);">(+0%)</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: P&L -->
+                    <div class="stat-card stat-card-gradient">
+                        <div class="stat-icon"><i data-lucide="dollar-sign"></i></div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="bt-session-pnl" style="font-size: 1.5rem;">$0.00</div>
+                            <div class="stat-label">Session P&L</div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Win Rate -->
+                    <div class="stat-card stat-card-gradient">
+                        <div class="stat-icon"><i data-lucide="percent"></i></div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="bt-session-winrate">0%</div>
+                            <div class="stat-label">Win Rate</div>
+                        </div>
+                    </div>
+                    <!-- Card 4: Max Drawdown (NEW) -->
+                    <div class="stat-card stat-card-gradient">
+                        <div class="stat-icon"><i data-lucide="trending-down"></i></div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="bt-max-drawdown" style="color: var(--danger);">0%</div>
+                            <div class="stat-label">Max DD (%) <i data-lucide="help-circle" class="help-icon"
+                                    data-tippy-content="Peak-to-valley drawdown percentage during this session."></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 4: Streaks -->
+                    <div class="stat-card stat-card-gradient">
+                        <div class="stat-icon"><i data-lucide="activity"></i></div>
+                        <div class="stat-content">
+                            <div style="display: flex; gap: 1rem;">
+                                <div>
+                                    <div class="stat-value" id="bt-max-winstreak"
+                                        style="font-size: 1.25rem; color: var(--success);">0</div>
+                                    <div class="stat-label">Max Win Streak</div>
+                                </div>
+                                <div style="border-right: 1px solid rgba(255,255,255,0.1);"></div>
+                                <div>
+                                    <div class="stat-value" id="bt-max-losestreak"
+                                        style="font-size: 1.25rem; color: var(--danger);">0</div>
+                                    <div class="stat-label">Max Lose Streak</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats & Charts Section -->
+
+                <!-- Stats & Charts Section: Side-by-Side Layout -->
+                <div class="charts-grid" style="margin-top: 1.5rem;">
+
+                    <!-- 1. Left: Equity Curve (Full Height of Section) -->
+                    <div class="card" style="padding: 1rem; min-height: 400px; display: flex; flex-direction: column;">
+                        <div
+                            style="font-weight: 600; margin-bottom: 1rem; display: flex; justify-content: space-between;">
+                            <span><i data-lucide="line-chart"></i> Equity Curve (PnL)</span>
+                            <span style="font-size: 0.8rem; color: var(--text-muted);">Cumulative PnL ($)</span>
+                        </div>
+                        <div style="flex: 1; position: relative;">
+                            <canvas id="backtestEquityChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- 2. Right: Pie & Stats -->
+                    <div style="display: flex; flex-direction: column; gap: 1rem;">
+
+                        <!-- Pie Chart -->
+                        <div class="card" style="padding: 1rem; flex: 1; display: flex; flex-direction: column;">
+                            <div style="font-weight: 600; margin-bottom: 1rem;"><i data-lucide="pie-chart"></i> Win/Loss
+                                Dist.</div>
+                            <div style="flex: 1; position: relative;">
+                                <canvas id="backtestPieChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Total Trades -->
+                        <div class="stat-card"
+                            style="padding: 1rem; background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 1rem;">
+                            <div style="color: var(--text-muted); font-size: 0.8rem; margin-bottom: 0.25rem;">TOTAL
+                                TRADES</div>
+                            <div style="font-size: 2rem; font-weight: 700;" id="bt-total-trades">0</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions (Sticky Bottom) -->
+                <div class="backtest-actions-bar">
+                    <button class="btn btn-big-action btn-success" onclick="quickBacktest('WIN')">
+                        <div class="action-icon">✅</div>
+                        <div class="action-label">WIN (TP)</div>
+                    </button>
+                    <button class="btn btn-big-action btn-danger" onclick="quickBacktest('LOSS')">
+                        <div class="action-icon">❌</div>
+                        <div class="action-label">LOSS (SL)</div>
+                    </button>
+                </div>
+
+                <div style="text-align: center; margin-bottom: 1rem;">
+                    <button class="btn-text" onclick="toggleAdvancedBacktest()" id="bt-advanced-toggle">
+                        Show Advanced Options (Price)
+                    </button>
+                </div>
+
+                <!-- Advanced/Manual Inputs (Hidden by default) -->
+                <div id="bt-advanced-inputs" class="card"
+                    style="display: none; border-left: 3px solid var(--text-muted);">
+                    <div class="form-grid" style="grid-template-columns: 1fr 1fr 1fr; gap: 0.5rem;">
+                        <input type="number" class="form-input" id="bt-manual-entry" placeholder="Entry Price">
+                        <input type="number" class="form-input" id="bt-manual-sl" placeholder="SL Price">
+                        <input type="number" class="form-input" id="bt-manual-tp" placeholder="TP Price">
+                    </div>
+                    <small style="color: var(--text-muted);">*Optional: Leave empty for auto-calculation based on %
+                        Risk</small>
+                </div>
+
+                <!-- Trade List -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">History Data Backtest</h2>
+                        <button class="btn btn-sm btn-danger" onclick="resetBacktestSession()">Reset Session</button>
+                    </div>
+                    <div id="backtestTradeList" class="minimal-list"></div>
+                </div>
+            </div>
+
+            <!-- Tab 1: Calculator -->
+            <div id="calculator" class="tab-pane">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Kalkulator Risiko</h2>
+                    </div>
+
+                    <div class="mode-toggle">
+                        <button class="mode-btn active" onclick="switchMode('forex', this)">FOREX</button>
+                        <button class="mode-btn" onclick="switchMode('crypto', this)">CRYPTO FUTURES</button>
+                    </div>
+
+                    <!-- Balance & Risk Row - Combined for minimalist UI -->
+                    <div class="form-grid form-row-responsive">
+                        <div class="form-group">
+                            <label class="form-label">Saldo Akun (USD/USDT)</label>
+                            <input type="number" class="form-input" id="balance" placeholder="10000"
+                                oninput="calculate()">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">RPT (%)</label>
+                            <input type="number" class="form-input" id="riskPercent" placeholder="1" step="0.1"
+                                oninput="calculate()">
+                        </div>
+                    </div>
+
+                    <!-- Forex Inputs -->
+                    <div id="forexInputs">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label">Pair Trading</label>
+                                <input type="text" class="form-input" id="pair" list="pairOptions"
+                                    placeholder="e.g., EUR/USD" oninput="calculate()">
+                                <datalist id="pairOptions">
+                                    <option value="EUR/USD">
+                                    <option value="GBP/USD">
+                                    <option value="USD/JPY">
+                                    <option value="USD/CHF">
+                                    <option value="AUD/USD">
+                                    <option value="USD/CAD">
+                                    <option value="NZD/USD">
+                                </datalist>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Harga Entry</label>
+                                <input type="number" class="form-input" id="entry" placeholder="1.1000" step="0.0001"
+                                    oninput="calculate()">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Stop Loss (SL)</label>
+                                <input type="number" class="form-input" id="sl" placeholder="1.0900" step="0.0001"
+                                    oninput="calculate()">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Take Profit (TP)</label>
+                                <input type="number" class="form-input" id="tp" placeholder="1.1100" step="0.0001"
+                                    oninput="calculate()">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Crypto Inputs -->
+                    <div id="cryptoInputs" style="display: none;">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label">Aset Kripto</label>
+                                <input type="text" class="form-input" id="asset" list="assetOptions"
+                                    placeholder="e.g., BTC/USDT" oninput="calculate()">
+                                <datalist id="assetOptions">
+                                    <option value="BTC/USDT">
+                                    <option value="ETH/USDT">
+                                    <option value="BNB/USDT">
+                                    <option value="SOL/USDT">
+                                </datalist>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Leverage</label>
+                                <input type="number" class="form-input" id="leverage" placeholder="10" min="1"
+                                    oninput="calculate()">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Harga Entry</label>
+                                <input type="number" class="form-input" id="entryCrypto" placeholder="50000"
+                                    oninput="calculate()">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Stop Loss (SL)</label>
+                                <input type="number" class="form-input" id="slCrypto" placeholder="49000"
+                                    oninput="calculate()">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Take Profit (TP)</label>
+                                <input type="number" class="form-input" id="tpCrypto" placeholder="51000"
+                                    oninput="calculate()">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="warningAlert"></div>
+                    <div id="outputs" class="output-grid"></div>
+                    <button class="btn btn-primary" onclick="openSaveModal()">Lanjut ke Checklist
+                        Strategi</button>
+                </div>
+            </div>
+
+            <!-- Tab 2: Strategies -->
+            <div id="strategies" class="tab-pane">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Daftar Strategi Trading</h2>
+                        <button class="btn btn-success" onclick="openStrategyModal()">+ Tambah Strategi</button>
+                    </div>
+
+                    <div id="strategyList" class="strategy-list"></div>
+                </div>
+            </div>
+
+            <!-- Tab 3: Journal -->
+            <div id="journal" class="tab-pane">
+                <!-- Unified Stats Grid with Icons and Better Layout -->
+                <div class="stats-grid"
+                    style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
+                    <!-- Card 1: Total Trades -->
+                    <div class="stat-card stat-card-gradient">
+                        <div class="stat-icon"><i data-lucide="activity"></i></div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="totalTrades">0</div>
+                            <div class="stat-label">Total Trades</div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Win Rate -->
+                    <div class="stat-card stat-card-gradient">
+                        <div class="stat-icon"><i data-lucide="target"></i></div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="winRate">0%</div>
+                            <div class="stat-label">Win Rate</div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Net P&L -->
+                    <div class="stat-card stat-card-gradient">
+                        <div class="stat-icon"><i data-lucide="dollar-sign"></i></div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="netPnL">$0</div>
+                            <div class="stat-label">Net P&L</div>
+                        </div>
+                    </div>
+
+                    <!-- Card 4: Avg RR -->
+                    <div class="stat-card stat-card-gradient">
+                        <div class="stat-icon"><i data-lucide="trophy"></i></div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="avgRR">0</div>
+                            <div class="stat-label">Avg RR</div>
+                        </div>
+                    </div>
+
+                    <!-- Card 5: Daily Drawdown -->
+                    <div class="stat-card stat-card-gradient" style="border-left: 3px solid var(--danger);">
+                        <div class="stat-icon" style="color: var(--danger);"><i data-lucide="trending-down"></i></div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="journalDailyDrawdown" style="color: var(--danger);">$0.00</div>
+                            <div class="stat-label">Daily Drawdown</div>
+                        </div>
+                    </div>
+
+                    <!-- Card 6: Monthly Drawdown -->
+                    <div class="stat-card stat-card-gradient" style="border-left: 3px solid var(--danger);">
+                        <div class="stat-icon" style="color: var(--danger);"><i data-lucide="arrow-down-circle"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="journalMonthlyDrawdown" style="color: var(--danger);">$0.00
+                            </div>
+                            <div class="stat-label">Monthly Drawdown</div>
+                        </div>
+                    </div>
+
+                    <!-- Card 7: Profit Factor (NEW) -->
+                    <div class="stat-card stat-card-gradient" style="border-left: 3px solid var(--success);">
+                        <div class="stat-icon" style="color: var(--success);"><i data-lucide="zap"></i></div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="profitFactor" style="color: var(--success);">0.00</div>
+                            <div class="stat-label">Profit Factor <i data-lucide="help-circle" class="help-icon"
+                                    data-tippy-content="Total Wins ÷ Total Losses. Above 1.0 is profitable. Above 2.0 is excellent."></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 8: Expectancy (NEW) -->
+                    <div class="stat-card stat-card-gradient" style="border-left: 3px solid var(--accent-primary);">
+                        <div class="stat-icon" style="color: var(--accent-primary);"><i data-lucide="trending-up"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="tradeExpectancy" style="color: var(--accent-primary);">$0.00
+                            </div>
+                            <div class="stat-label">Expectancy <i data-lucide="help-circle" class="help-icon"
+                                    data-tippy-content="Average expected profit per trade based on win rate and avg P&L."></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filter Section with Better Styling -->
+                <div class="filter-section"
+                    style="background: var(--bg-secondary); padding: 1rem; border-radius: 0.5rem; margin-bottom: 1.5rem; display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center;">
+                    <div
+                        style="display: flex; align-items: center; gap: 0.5rem; color: var(--text-secondary); font-weight: 600; font-size: 0.875rem;">
+                        <i data-lucide="filter" style="width: 16px; height: 16px;"></i>
+                        <span>Filters:</span>
+                    </div>
+                    <div class="form-group filter-select">
+                        <select class="form-select" id="filterDataSource" onchange="filterJournal()">
+                            <option value="all">All Data</option>
+                            <option value="live">Live Trading Only</option>
+                            <option value="backtest">Backtest Only</option>
+                        </select>
+                    </div>
+                    <div class="form-group filter-select">
+                        <select class="form-select" id="filterMode" onchange="filterJournal()">
+                            <option value="all">All Modes</option>
+                            <option value="FOREX">FOREX</option>
+                            <option value="CRYPTO">CRYPTO</option>
+                        </select>
+                    </div>
+                    <div class="form-group filter-select">
+                        <select class="form-select" id="filterResult" onchange="filterJournal()">
+                            <option value="all">All Results</option>
+                            <option value="PENDING">PENDING</option>
+                            <option value="TP HIT">TP HIT</option>
+                            <option value="SL HIT">SL HIT</option>
+                            <option value="WIN">WIN</option>
+                            <option value="LOSS">LOSS</option>
+                            <option value="BREAKEVEN">BREAKEVEN</option>
+                        </select>
+                    </div>
+                    <div class="form-group filter-select">
+                        <select class="form-select" id="filterStrategy" onchange="filterJournal()">
+                            <option value="all">All Strategies</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Transaction List -->
+                <div id="transactionList" class="transaction-list"></div>
+            </div>
+
+            <!-- Tab 4: Analytics -->
+            <div id="analytics" class="tab-pane">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Analisis Performa</h2>
+                        <select class="form-select" id="dateFilter" onchange="updateAnalytics()" style="width: auto;">
+                            <option value="all">Semua Waktu</option>
+                            <option value="7d">7 Hari Terakhir</option>
+                            <option value="30d">30 Hari Terakhir</option>
+                            <option value="year">Tahun Ini</option>
+                        </select>
+                    </div>
+
+                    <div class="analytics-grid">
+                        <!-- Cumulative P&L -->
+                        <div class="chart-card large">
+                            <h3>Pertumbuhan Akun (Cumulative P&L)</h3>
+                            <div class="chart-container">
+                                <canvas id="cumulativeChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Win Rate by Day -->
+                        <div class="chart-card">
+                            <h3>Win Rate per Hari</h3>
+                            <div class="chart-container">
+                                <canvas id="dayOfWeekChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- NEW: Win Rate by Time of Day -->
+                        <div class="chart-card">
+                            <h3>Win Rate by Time <i data-lucide="help-circle" class="help-icon"
+                                    data-tippy-content="Identify your best trading hours based on win rate percentage."></i>
+                            </h3>
+                            <div class="chart-container">
+                                <canvas id="timeOfDayChart"></canvas>
+                            </div>
+                        </div>
+
+
+                        <!-- Emotion Analysis -->
+                        <div class="chart-card">
+                            <h3>Win Rate vs Emosi</h3>
+                            <div class="chart-container">
+                                <canvas id="emotionChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Strategy Performance -->
+                        <div class="chart-card large">
+                            <h3>Performa Strategi</h3>
+                            <div class="chart-container">
+                                <canvas id="strategyChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Drawdown Analysis -->
+                        <div class="chart-card large">
+                            <h3>Drawdown Analysis (Risk)</h3>
+                            <div class="chart-container">
+                                <canvas id="drawdownChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Streak Tracker -->
+                        <div class="chart-card large">
+                            <h3>Streak Tracker (Konsistensi)</h3>
+                            <div class="chart-container">
+                                <canvas id="streakChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div><!-- End Main Content Wrapper -->
+
+    <!-- Mobile Navigation -->
+    <nav class="bottom-nav">
+        <div class="nav-items">
+            <button class="nav-item active" data-tab="dashboard" onclick="switchTab('dashboard')">
+                <i data-lucide="layout-dashboard" class="nav-icon"></i>
+                <span>Dashboard</span>
+            </button>
+            <button class="nav-item" data-tab="backtest" onclick="switchTab('backtest')">
+                <i data-lucide="history" class="nav-icon"></i>
+                <span>Backtest</span>
+            </button>
+            <button class="nav-item" data-tab="calculator" onclick="switchTab('calculator')">
+                <i data-lucide="calculator" class="nav-icon"></i>
+                <span>Kalkulator</span>
+            </button>
+            <button class="nav-item" data-tab="journal" onclick="switchTab('journal')">
+                <i data-lucide="book-text" class="nav-icon"></i>
+                <span>Jurnal</span>
+            </button>
+        </div>
+    </nav>
+
+
+    <!-- Modal: Save to Journal -->
+    <div id="saveModal" class="modal">
+        <div class="modal-content" style="max-width: 700px;">
+            <div class="modal-header">
+                <h3 class="modal-title"><i data-lucide="save"></i> Simpan ke Jurnal Trading</h3>
+                <button class="modal-close" onclick="closeSaveModal()">×</button>
+            </div>
+
+            <div style="padding: 1.5rem;">
+                <!-- Section 1: Pilih Strategi -->
+                <div style="margin-bottom: 1.5rem;">
+                    <label class="form-label"
+                        style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem;">
+                        <i data-lucide="book-open" style="width: 1.25rem; height: 1.25rem;"></i>
+                        <span style="font-weight: 600; font-size: 1rem;">1. Pilih Strategi Trading</span>
+                    </label>
+                    <select class="form-select" id="selectedStrategy" onchange="updateChecklist()"
+                        style="font-size: 0.95rem;">
+                        <option value="">-- Pilih Strategi --</option>
+                    </select>
+                </div>
+
+                <!-- Section 2: Checklist SOP -->
+                <div style="margin-bottom: 1.5rem;">
+                    <label class="form-label"
+                        style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem;">
+                        <i data-lucide="list-checks" style="width: 1.25rem; height: 1.25rem;"></i>
+                        <span style="font-weight: 600; font-size: 1rem;">2. Checklist SOP</span>
+                    </label>
+                    <button class="btn btn-secondary" id="toggleChecklistBtn" onclick="toggleChecklistVisibility()"
+                        style="width: 100%; justify-content: center; display: flex; align-items: center; gap: 0.5rem;">
+                        <i data-lucide="chevron-down"></i>
+                        <span>Tampilkan Checklist SOP</span>
+                    </button>
+                    <div id="checklistContainer" class="checklist"
+                        style="display: none; margin-top: 1rem; padding: 1rem; background: var(--bg-primary); border-radius: 0.5rem; border: 1px solid var(--border);">
+                    </div>
+                </div>
+
+                <!-- Section 3: Pilih Emosi -->
+                <div style="margin-bottom: 1.5rem;">
+                    <label class="form-label"
+                        style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem;">
+                        <i data-lucide="smile" style="width: 1.25rem; height: 1.25rem;"></i>
+                        <span style="font-weight: 600; font-size: 1rem;">3. Kondisi Emosi Saat
+                            Trading</span>
+                    </label>
+                    <select class="form-select" id="tradeEmotion" style="font-size: 0.95rem;">
+                        <option value="">-- Pilih Kondisi Emosi --</option>
+                        <option value="confident">😎 Confident (Percaya Diri)</option>
+                        <option value="calm">😌 Calm (Tenang)</option>
+                        <option value="neutral">😐 Neutral (Biasa Saja)</option>
+                        <option value="excited">🤩 Excited (Bersemangat)</option>
+                        <option value="anxious">😰 Anxious (Cemas)</option>
+                        <option value="fearful">😨 Fearful (Takut)</option>
+                        <option value="frustrated">😤 Frustrated (Frustrasi)</option>
+                        <option value="greedy">🤑 Greedy (Serakah)</option>
+                        <option value="fomo">😱 FOMO (Takut Ketinggalan)</option>
+                    </select>
+                    <small style="color: var(--text-muted); font-size: 0.75rem; margin-top: 0.5rem; display: block;">
+                        💡 Tracking emosi membantu Anda memahami pola psikologi trading
+                    </small>
+                </div>
+
+                <!-- Section 4: Catatan -->
+                <div style="margin-bottom: 1.5rem;">
+                    <label class="form-label"
+                        style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem;">
+                        <i data-lucide="file-text" style="width: 1.25rem; height: 1.25rem;"></i>
+                        <span style="font-weight: 600; font-size: 1rem;">Catatan Trade (Opsional)</span>
+                    </label>
+                    <textarea class="form-input" id="tradeNotes" rows="3"
+                        placeholder="Screenshot, kondisi market, alasan entry, dll..."
+                        style="resize: vertical;"></textarea>
+                </div>
+
+                <!-- Save Button -->
+                <button class="btn btn-primary" onclick="saveToJournal()"
+                    style="width: 100%; padding: 1rem; font-size: 1rem; display: flex; align-items: center; justify-content: center; gap: 0.5rem;">
+                    <i data-lucide="check-circle"></i>
+                    <span>Simpan ke Jurnal</span>
+                </button>
+            </div>
+        </div>
+
+    </div>
+    </div>
+    </div>
+
+    <!-- Modal: Add/Edit Strategy -->
+    <div id="strategyModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Tambah Strategi Baru</h3>
+                <button class="modal-close" onclick="closeStrategyModal()">×</button>
+            </div>
+
+            <div style="padding: 1.5rem;">
+                <div class="form-group">
+                    <label class="form-label">Judul Strategi</label>
+                    <input type="text" class="form-input" id="strategyName" placeholder="Contoh: Stochastic Divergence">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Deskripsi</label>
+                    <textarea class="form-input" id="strategyDesc" rows="2"
+                        placeholder="Penjelasan singkat strategi..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">SOP Entry/Open Position</label>
+                    <textarea class="form-input" id="strategySopEntry" rows="5"
+                        placeholder="Tulis setiap checklist di baris baru, contoh:&#10;- Stochastic di zona overbought/oversold&#10;- Divergence terlihat jelas&#10;- Volume meningkat"></textarea>
+                    <small style="color: var(--text-muted); font-size: 0.75rem;">💡 Setiap baris akan
+                        menjadi 1 item
+                        checklist</small>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">SOP Exit/TP-SL</label>
+                    <textarea class="form-input" id="strategySopExit" rows="5"
+                        placeholder="Tulis setiap checklist di baris baru, contoh:&#10;- SL di atas/bawah swing high/low&#10;- TP minimal 1:2 Risk:Reward&#10;- Trailing stop setelah 1:1"></textarea>
+                    <small style="color: var(--text-muted); font-size: 0.75rem;">💡 Setiap baris akan
+                        menjadi 1 item
+                        checklist</small>
+                </div>
+
+                <button class="btn btn-primary" style="margin-top: 1rem; width: 100%;" onclick="saveStrategy()">
+                    <i data-lucide="save"></i> Simpan Strategi
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Edit Trade -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title"><i data-lucide="edit"></i> Edit Trade</h3>
+                <button class="modal-close" onclick="closeEditModal()">×</button>
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label class="form-label">Entry Price</label>
+                    <input type="number" class="form-input" id="editEntry" step="0.0001">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Stop Loss</label>
+                    <input type="number" class="form-input" id="editSL" step="0.0001">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Take Profit</label>
+                    <input type="number" class="form-input" id="editTP" step="0.0001">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">P&L</label>
+                    <input type="number" class="form-input" id="editPnL" step="0.01">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Catatan</label>
+                <textarea class="form-input" id="editNotes" rows="3"></textarea>
+            </div>
+
+            <div style="display: flex; gap: 0.5rem;">
+                <button class="btn btn-primary" onclick="saveEditTrade()" style="flex: 1;">Simpan
+                    Perubahan</button>
+                <button class="btn btn-secondary" onclick="closeEditModal()" style="flex: 1;">Batal</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Settings -->
+    <div id="settingsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title"><i data-lucide="settings"></i> Settings</h3>
+                <button class="modal-close" onclick="closeSettingsModal()">×</button>
+            </div>
+
+            <div style="padding: 1.5rem;">
+                <h4
+                    style="margin-bottom: 1rem; color: var(--accent-primary); display: flex; align-items: center; gap: 0.5rem;">
+                    <i data-lucide="shield" style="width: 1.25rem; height: 1.25rem;"></i>
+                    Risk Management
+                </h4>
+
+                <div class="form-group" style="margin-bottom: 1.5rem;">
+                    <label class="form-label">Daily Loss Limit (USD)</label>
+                    <input type="number" class="form-input" id="settingsDailyLossLimit" placeholder="100" step="1">
+                    <small style="color: var(--text-muted); font-size: 0.75rem; margin-top: 0.5rem; display: block;">
+                        💡 Set to 0 to disable. You'll be warned at 80% and blocked at 100%.
+                    </small>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 1.5rem;">
+                    <label class="form-label">Max Trades Per Day</label>
+                    <input type="number" class="form-input" id="settingsMaxTrades" placeholder="3" step="1" min="0">
+                    <small style="color: var(--text-muted); font-size: 0.75rem; margin-top: 0.5rem; display: block;">
+                        💡 Set to 0 for unlimited. Helps prevent overtrading and revenge trading.
+                    </small>
+                </div>
+
+                <button class="btn btn-primary" onclick="saveSettings()" style="width: 100%;">
+                    <i data-lucide="check-circle"></i> Save Settings
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden File Input for Import -->
+    <input type="file" id="importFile" accept=".json" style="display: none;" onchange="importFromJSON(event)">
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Pre-Market Modal -->
+    <div id="preMarketModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title"><i data-lucide="list-checks"></i> Pre-Market Routine</h2>
+                <button class="close-btn" onclick="closePreMarketModal()"><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+                <p style="color: var(--text-muted); margin-bottom: 1rem;">Prepare your mind and station before trading.
+                </p>
+                <div id="preMarketChecklistContainer" style="display: flex; flex-direction: column; gap: 0.75rem;">
+                    <!-- Items injected via JS -->
+                </div>
+                <!-- Custom item input -->
+                <div style="margin-top: 1rem; display: flex; gap: 0.5rem;">
+                    <input type="text" id="newChecklistItem" placeholder="Add custom task..." class="input-field">
+                    <button class="btn btn-sm btn-outline" onclick="addCustomChecklistItem()"><i
+                            data-lucide="plus"></i></button>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closePreMarketModal()">Skip (No Bonus)</button>
+                <button id="startSessionBtn" class="btn btn-primary" onclick="completePreMarketRoutine()" disabled>Start
+                    Session (+5 Pts)</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Navigation -->
+    <nav class="mobile-nav">
+        <button class="nav-item active" data-tab="dashboard" onclick="switchTab('dashboard')">
+            <div class="nav-icon"><i data-lucide="layout-dashboard"></i></div>
+            <span>Home</span>
+        </button>
+        <button class="nav-item" data-tab="backtest" onclick="switchTab('backtest')">
+            <div class="nav-icon"><i data-lucide="history"></i></div>
+            <span>Backtest</span>
+        </button>
+        <button class="nav-item" data-tab="calculator" onclick="switchTab('calculator')">
+            <div class="nav-icon"><i data-lucide="calculator"></i></div>
+            <span>Calc</span>
+        </button>
+        <button class="nav-item" data-tab="journal" onclick="switchTab('journal')">
+            <div class="nav-icon"><i data-lucide="book-text"></i></div>
+            <span>Jurnal</span>
+        </button>
+    </nav>
+
+    <script src="script.js"></script>
+    <script>
+        // Initialize Lucide icons with retry mechanism for server compatibility
+        function initLucideIcons() {
+            if (typeof lucide !== 'undefined' && lucide.createIcons) {
+                try {
+                    lucide.createIcons();
+                    console.log('✅ Lucide icons initialized');
+                } catch (error) {
+                    console.error('❌ Error initializing Lucide:', error);
+                }
+            } else {
+                console.warn('⏳ Lucide not ready, retrying...');
+                setTimeout(initLucideIcons, 100);
+            }
+        }
+
+        // Initialize on DOM ready
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initLucideIcons);
+        } else {
+            initLucideIcons();
+        }
+
+        // Retry after full page load
+        window.addEventListener('load', function () {
+            setTimeout(initLucideIcons, 100);
+        });
+    </script>
+
+
+
+    <!-- Premium Modal -->
+    <div id="premiumModal" class="modal">
+        <div class="modal-content" style="max-width: 900px;">
+            <div class="modal-header">
+                <h3 class="modal-title" style="color: var(--warning); display: flex; align-items: center; gap: 0.5rem;">
+                    <i data-lucide="crown"></i> Premium Trading Modules
+                </h3>
+                <button class="modal-close" onclick="closePremiumModal()">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p style="text-align: center; margin-bottom: 2rem; color: var(--text-muted); font-size: 1.1rem;">
+                    Tingkatkan profitabilitas trading Anda dengan modul & strategi eksklusif ini.
+                </p>
+                <div class="premium-grid">
+                    <!-- Card 1 -->
+                    <div class="premium-card">
+                        <div class="premium-icon">📚</div>
+                        <h3>Technical Mastery</h3>
+                        <p>Panduan lengkap analisa teknikal dari nol hingga mahir. Kuasai Market Structure, SMC, dan
+                            Price Action.</p>
+                        <a href="http://lynk.id/myassisten/rJylxro/checkout" target="_blank" class="btn-premium">Beli
+                            Sekarang</a>
+                    </div>
+                    <!-- Card 2 -->
+                    <div class="premium-card">
+                        <div class="premium-icon">🧠</div>
+                        <h3>Psychology & Mindset</h3>
+                        <p>Kuasai emosi & psikologi trading. Rahasia trader profesional menjaga disiplin & konsistensi.
+                        </p>
+                        <a href="http://lynk.id/myassisten/1P9Kb6A/checkout" target="_blank" class="btn-premium">Beli
+                            Sekarang</a>
+                    </div>
+                    <!-- Card 3 -->
+                    <div class="premium-card">
+                        <div class="premium-icon">💎</div>
+                        <h3>Elite Strategy System</h3>
+                        <p>Sistem trading siap pakai dengan Win Rate tinggi. Setup, Entry, Exit, dan Money Management
+                            lengkap.</p>
+                        <a href="http://lynk.id/myassisten/9m2wqovp9vql/checkout" target="_blank"
+                            class="btn-premium">Beli Sekarang</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chart Requirements Modal -->
+    <div id="chartRequirementsModal" class="modal">
+        <div class="modal-content" style="max-width: 500px;">
+            <div class="modal-header">
+                <h2 style="display: flex; align-items: center; gap: 0.5rem; margin: 0;">
+                    <i data-lucide="list-checks"></i>
+                    Chart Requirements
+                </h2>
+                <button class="btn-icon" onclick="closeChartRequirementsModal()">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div
+                    style="background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary)); padding: 1rem; border-radius: 0.5rem; margin-bottom: 1.5rem;">
+                    <p style="color: white; margin: 0; font-size: 0.875rem; line-height: 1.6;">
+                        <strong>📊 Untuk analisa AI yang akurat,</strong> pastikan chart Anda sudah memiliki indikator
+                        berikut:
+                    </p>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 1rem;">
+                    <!-- RSI Indicator -->
+                    <div
+                        style="background: var(--bg-secondary); padding: 1rem; border-radius: 0.5rem; border-left: 4px solid var(--accent-primary);">
+                        <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                            <div
+                                style="width: 24px; height: 24px; background: var(--accent-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 0.75rem;">
+                                1</div>
+                            <h3 style="margin: 0; font-size: 1rem;">RSI (Relative Strength Index)</h3>
+                        </div>
+                        <div style="margin-left: 2rem;">
+                            <p style="margin: 0 0 0.5rem 0; color: var(--text-muted); font-size: 0.875rem;">Settings:
+                            </p>
+                            <ul
+                                style="margin: 0; padding-left: 1.25rem; color: var(--text-secondary); font-size: 0.875rem;">
+                                <li><strong>Period:</strong> 14</li>
+                                <li><strong>Overbought:</strong> 70</li>
+                                <li><strong>Oversold:</strong> 30</li>
+                                <li><strong>Display:</strong> Separate panel di bawah chart</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- EMA 20 -->
+                    <div
+                        style="background: var(--bg-secondary); padding: 1rem; border-radius: 0.5rem; border-left: 4px solid var(--success);">
+                        <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                            <div
+                                style="width: 24px; height: 24px; background: var(--success); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 0.75rem;">
+                                2</div>
+                            <h3 style="margin: 0; font-size: 1rem;">EMA 20 (Fast Moving Average)</h3>
+                        </div>
+                        <div style="margin-left: 2rem;">
+                            <p style="margin: 0 0 0.5rem 0; color: var(--text-muted); font-size: 0.875rem;">Settings:
+                            </p>
+                            <ul
+                                style="margin: 0; padding-left: 1.25rem; color: var(--text-secondary); font-size: 0.875rem;">
+                                <li><strong>Type:</strong> Exponential Moving Average</li>
+                                <li><strong>Period:</strong> 20</li>
+                                <li><strong>Color:</strong> Blue atau warna terang</li>
+                                <li><strong>Display:</strong> Overlay di chart utama</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- EMA 50 -->
+                    <div
+                        style="background: var(--bg-secondary); padding: 1rem; border-radius: 0.5rem; border-left: 4px solid var(--warning);">
+                        <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                            <div
+                                style="width: 24px; height: 24px; background: var(--warning); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 0.75rem;">
+                                3</div>
+                            <h3 style="margin: 0; font-size: 1rem;">EMA 50 (Slow Moving Average)</h3>
+                        </div>
+                        <div style="margin-left: 2rem;">
+                            <p style="margin: 0 0 0.5rem 0; color: var(--text-muted); font-size: 0.875rem;">Settings:
+                            </p>
+                            <ul
+                                style="margin: 0; padding-left: 1.25rem; color: var(--text-secondary); font-size: 0.875rem;">
+                                <li><strong>Type:</strong> Exponential Moving Average</li>
+                                <li><strong>Period:</strong> 50</li>
+                                <li><strong>Color:</strong> Red atau warna gelap</li>
+                                <li><strong>Display:</strong> Overlay di chart utama</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    style="background: var(--bg-tertiary); padding: 1rem; border-radius: 0.5rem; margin-top: 1.5rem; border-left: 3px solid var(--info);">
+                    <p style="margin: 0; font-size: 0.875rem; color: var(--text-secondary); line-height: 1.6;">
+                        <strong>💡 Tips:</strong> Pastikan semua indikator terlihat jelas di screenshot. Gunakan
+                        timeframe H1 atau H4 untuk analisa yang lebih akurat.
+                    </p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeChartRequirementsModal()">
+                    <i data-lucide="x"></i> Cancel
+                </button>
+                <button class="btn btn-primary" onclick="proceedToUploadChart()">
+                    <i data-lucide="upload"></i> Upload Chart
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js?v=20251209"></script>
+</body>
+
+</html>
